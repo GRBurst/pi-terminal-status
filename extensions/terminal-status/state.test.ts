@@ -162,7 +162,7 @@ test("markFor appends the count to both spinners, not at 0 or with count:false",
 	assert.equal(markFor({ ...waiting, running: 3 }, 0, noCount), "⣾");
 	assert.equal(markFor({ ...done, running: 3 }, 0), "🔔");
 	assert.equal(markFor({ ...waiting, running: 9 }, 0), "⣾⁹");
-	assert.equal(markFor({ ...waiting, running: 12 }, 0), "⣾⁹⁺"); // one digit at most
+	assert.equal(markFor({ ...waiting, running: 12 }, 0), "⣾ⁿ"); // one character at most
 });
 
 test("prompt beats error beats spinners", () => {
