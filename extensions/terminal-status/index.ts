@@ -2,8 +2,8 @@
 // Priority (the first that applies decides the mark; all configurable, see config.ts):
 //   ❓ + bell    an extension prompt (select/confirm/input/editor; custom without bell) is open
 //   ⚠️ + bell    main's run failed (last assistant message stopped with error or length), until seen
-//   ⠋ (spinner)  main runs; " 3" appended while 3 subagents run
-//   ⣾ 3          main settled, but subagents still run (no bell: their result wakes main)
+//   ⠋ (spinner)  main runs; "³" appended while 3 subagents run (⠋³)
+//   ⣾³           main settled, but subagents still run (no bell: their result wakes main)
 //   🔔 + bell    main settled and nothing runs: the user is needed
 //   (no mark)    idle, after Escape, or 🔔/⚠️ was seen (keystroke, focus-in, submitted prompt)
 // Title: "{mark} π - {session} - {cwd}", pi's own format plus the mark. tmux (see README.md) can turn the

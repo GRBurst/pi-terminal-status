@@ -146,7 +146,7 @@ test("spinner ticks every 125 ms and polls every 8th tick", () => {
 	timers.advance(SPIN_MS);
 	assert.equal(world.polls, 1);
 	assert.equal(titles.length, 9);
-	assert.equal(titles.at(-1), "⠇ 2|t"); // frame 8, and the poll's count
+	assert.equal(titles.at(-1), "⠇²|t"); // frame 8, and the poll's count
 	timers.advance(1000);
 	assert.equal(world.polls, 2);
 });

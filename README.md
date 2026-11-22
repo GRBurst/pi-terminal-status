@@ -13,8 +13,8 @@ The first state that applies decides the mark (all marks and bells are configura
 |---|---|---|
 | `❓` | an extension prompt (select / confirm / input / editor / custom) is open | yes (`bell.prompt`), never for `custom` |
 | `⚠️` | main's run failed (its last assistant message stopped with `error` or `length`, e.g. an API failure after the retries), until seen | yes (`bell.error`) |
-| `⠋⠙⠹…` spinner, `⠋ 3` | main runs; the number of running subagents is appended | no |
-| `⣾⣽⣻…` spinner + count, `⣾ 3` | main settled, but subagents still run (their results wake main) | no (`bell.waiting`) |
+| `⠋⠙⠹…` spinner, `⠋³` | main runs; the number of running subagents is appended | no |
+| `⣾⣽⣻…` spinner + count, `⣾³` | main settled, but subagents still run (their results wake main) | no (`bell.waiting`) |
 | `🔔` | main settled and nothing runs: your turn | yes (`bell.done`) |
 | none (`marks.idle`) | idle, after Escape, or `🔔` / `⚠️` was seen | – |
 
@@ -63,7 +63,8 @@ field is validated on its own, and unknown or invalid keys are reported and igno
 }
 ```
 
-`marks.subagents.count` appends the number of running subagents to both spinners. A spinner with
+`marks.subagents.count` appends the number of running subagents to both spinners as superscript
+digits (`⣾³`, `⠋¹²`), apart from the title and tmux's window number. A spinner with
 one frame (e.g. `"working": ["⠋"]`) is a static mark and needs no animation timer.
 
 From 0.1: `marks.waiting` is ignored with a warning (use `marks.subagents.frames`, e.g. `["⏳"]`);

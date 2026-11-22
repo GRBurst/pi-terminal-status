@@ -50,8 +50,8 @@ test("settling while subagents run: waiting, no bell, aborted or not", () => {
 
 test("settling while subagents run shows the subagent spinner with the count", () => {
 	const s = step(working, { type: "settled", aborted: false, running: 3 }).state;
-	assert.equal(markFor(s, 0), "⣾ 3");
-	assert.equal(markFor(s, 1), "⣽ 3");
+	assert.equal(markFor(s, 0), "⣾³");
+	assert.equal(markFor(s, 1), "⣽³");
 });
 
 test("waiting stays waiting while a subagent runs, and records the count", () => {
@@ -154,20 +154,21 @@ test("marks: none when idle, a spinner frame while working, the subagent spinner
 });
 
 test("markFor appends the count to both spinners, not at 0 or with count:false", () => {
-	assert.equal(markFor({ ...working, running: 3 }, 0), "⠋ 3");
-	assert.equal(markFor({ ...waiting, running: 3 }, 0), "⣾ 3");
+	assert.equal(markFor({ ...working, running: 3 }, 0), "⠋³");
+	assert.equal(markFor({ ...waiting, running: 3 }, 0), "⣾³");
 	assert.equal(markFor({ ...working, running: 0 }, 0), "⠋");
 	const noCount = { ...DEFAULT_CONFIG.marks, subagents: { ...DEFAULT_CONFIG.marks.subagents, count: false } };
 	assert.equal(markFor({ ...working, running: 3 }, 0, noCount), "⠋");
 	assert.equal(markFor({ ...waiting, running: 3 }, 0, noCount), "⣾");
 	assert.equal(markFor({ ...done, running: 3 }, 0), "🔔");
+	assert.equal(markFor({ ...waiting, running: 12 }, 0), "⣾¹²");
 });
 
 test("prompt beats error beats spinners", () => {
 	const all = S({ phase: "working", running: 2, error: true, promptOpen: true });
 	assert.equal(markFor(all, 0), "❓");
 	assert.equal(markFor({ ...all, promptOpen: false }, 0), "⚠️");
-	assert.equal(markFor({ ...all, promptOpen: false, error: false }, 0), "⠋ 2");
+	assert.equal(markFor({ ...all, promptOpen: false, error: false }, 0), "⠋²");
 	assert.equal(markFor(S({ phase: "done", promptOpen: true }), 0), "❓");
 	assert.equal(markFor(S({ promptOpen: true }), 0), "❓");
 });

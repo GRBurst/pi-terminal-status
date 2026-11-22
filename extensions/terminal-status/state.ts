@@ -111,15 +111,19 @@ export function step(s: TitleState, e: TitleEvent, bell: BellConfig = DEFAULT_CO
 	}
 }
 
+const SUPERSCRIPT_DIGITS = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+const superscript = (n: number) => String(n).replace(/\d/g, (d) => SUPERSCRIPT_DIGITS[Number(d)]);
+
 /**
  * The first non-empty mark in priority order: ❓ (open prompt) > ⚠️ (unseen error) > the phase's
  * mark (main's spinner, the subagent spinner, 🔔) > the idle mark. Spinners carry the count of
- * running subagents (" 3") when marks.subagents.count is on.
+ * running subagents as superscript digits ("⣾³") when marks.subagents.count is on, so the count
+ * stays apart from the title and from tmux's window number.
  */
 export function markFor(s: TitleState, frame: number, marks: Marks = DEFAULT_CONFIG.marks): string | null {
 	const spin = (frames: string[]) => {
 		const f = frames[frame % frames.length] ?? "";
-		return f && marks.subagents.count && s.running > 0 ? `${f} ${s.running}` : f;
+		return f && marks.subagents.count && s.running > 0 ? f + superscript(s.running) : f;
 	};
 	const phaseMark =
 		s.phase === "working" ? spin(marks.working) : s.phase === "waiting" ? spin(marks.subagents.frames) : s.phase === "done" ? marks.done : "";
