@@ -64,7 +64,7 @@ field is validated on its own, and unknown or invalid keys are reported and igno
 ```
 
 `marks.subagents.count` appends the number of running subagents to both spinners as superscript
-digits (`⣾³`, `⠋¹²`), apart from the title and tmux's window number. A spinner with
+digits (`⣾³`; 10 and more show as `⣾⁹⁺`), apart from the title and tmux's window number. A spinner with
 one frame (e.g. `"working": ["⠋"]`) is a static mark and needs no animation timer.
 
 From 0.1: `marks.waiting` is ignored with a warning (use `marks.subagents.frames`, e.g. `["⏳"]`);
