@@ -1,0 +1,39 @@
+{
+  "name": "pi-terminal-status",
+  "version": "0.1.0",
+  "description": "pi extension: agent state in the terminal title (spinner, waiting on subagents, done, prompt) and a terminal bell when pi needs you",
+  "type": "module",
+  "license": "MIT",
+  "author": "GRBurst",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "terminal-title",
+    "terminal-bell",
+    "tmux"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GRBurst/pi-terminal-status.git"
+  },
+  "homepage": "https://github.com/GRBurst/pi-terminal-status#readme",
+  "files": [
+    "extensions",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test extensions/terminal-status/*.test.ts"
+  },
+  "pi": {
+    "extensions": [
+      "./extensions/terminal-status/index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}
