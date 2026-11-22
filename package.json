@@ -1,7 +1,7 @@
 {
   "name": "pi-terminal-status",
-  "version": "0.1.0",
-  "description": "pi extension: agent state in the terminal title (spinner, waiting on subagents, done, prompt) and a terminal bell when pi needs you",
+  "version": "0.2.0",
+  "description": "pi extension: agent state in the terminal title (spinners with the subagent count, error, done, prompt) and a terminal bell when pi needs you",
   "type": "module",
   "license": "MIT",
   "author": "GRBurst",
