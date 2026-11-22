@@ -112,7 +112,8 @@ export function step(s: TitleState, e: TitleEvent, bell: BellConfig = DEFAULT_CO
 }
 
 const SUPERSCRIPT_DIGITS = "⁰¹²³⁴⁵⁶⁷⁸⁹";
-const superscript = (n: number) => String(n).replace(/\d/g, (d) => SUPERSCRIPT_DIGITS[Number(d)]);
+// One digit at most, like a badge: 10 and more show as ⁹⁺.
+const superscript = (n: number) => (n > 9 ? "⁹⁺" : SUPERSCRIPT_DIGITS[n]);
 
 /**
  * The first non-empty mark in priority order: ❓ (open prompt) > ⚠️ (unseen error) > the phase's
